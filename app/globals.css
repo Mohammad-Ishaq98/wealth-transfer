@@ -23,6 +23,41 @@
 ----------------------------------------- */
 
 
+input::placeholder { /* Standard syntax */
+  color: #999; /* Change the color */
+  font-size: 1.5625rem; /* Change the font size */
+  opacity: 1; /* Fixes Firefox's default lower opacity */
+}
+
+/* Vendor prefixes for broader browser support */
+::-webkit-input-placeholder { /* WebKit browsers (Chrome, Safari) */
+  color: #A3A3A3;
+  font-size: 1.5625rem;
+  line-height: 1.875rem;
+}
+:-moz-placeholder { /* Mozilla Firefox 4 to 18 */
+  color: #A3A3A3;
+  font-size: 1.5625rem;
+  line-height: 1.875rem;
+}
+::-moz-placeholder { /* Mozilla Firefox 19+ */
+  color: #A3A3A3;
+  font-size: 1.5625rem;
+  line-height: 1.875rem;
+}
+:-ms-input-placeholder { /* Internet Explorer 10+ */
+  color: #A3A3A3;
+  font-size: 1.5625rem;
+  line-height: 1.875rem;
+}
+
+textarea::placeholder{
+  color: #999; /* Change the color */
+  font-size: 1.5625rem; /* Change the font size */
+  opacity: 1; /* Fixes Firefox's default lower opacity */
+}
+
+
 @layer utilities {
   .template {
     max-width: var(--container);
@@ -170,6 +205,16 @@ Dark Mode Overrides
       font-size: 0.75rem;
       text-wrap: pretty;
     }
+
+    input::placeholder { /* Standard syntax */
+      color: #999; /* Change the color */
+      font-size: 1rem; /* Change the font size */
+      opacity: 1; /* Fixes Firefox's default lower opacity */
+    }
+
+    .template Link p{
+      margin-right: 3rem;
+    }
   }
 
   /* ≥ 768px */
@@ -187,6 +232,9 @@ Dark Mode Overrides
       line-height: 1;
       font-size: 0.875rem;
       text-wrap: pretty;
+    }
+    .template Link p{
+      margin-right: 3rem;
     }
   }
 }

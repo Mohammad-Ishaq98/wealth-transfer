@@ -1,0 +1,234 @@
+Great question — you’re very close.
+To make this **truly reusable**, responsive, and able to render:
+
+* ✅ text only
+* ✅ image only
+* ✅ image + text
+
+we’ll refactor it into a **generic Carousel component** that accepts **slides** as data and renders them via a **render function**.
+
+This is the **clean, production-grade Framer Motion pattern**.
+
+---
+
+## 1️⃣ Define a reusable Carousel component
+
+### `Carousel.tsx`
+
+```tsx
+import { motion, AnimatePresence } from "framer-motion";
+import { useState, ReactNode } from "react";
+
+type CarouselProps<T> = {
+  items: T[];
+  renderItem: (item: T) => ReactNode;
+  className?: string;
+};
+
+export default function Carousel<T>({
+  items,
+  renderItem,
+  className = "",
+}: CarouselProps<T>) {
+  const [index, setIndex] = useState(0);
+
+  const paginate = (direction: number) => {
+    setIndex((prev) => (prev + direction + items.length) % items.length);
+  };
+
+  return (
+    <div
+      className={`relative w-full overflow-hidden ${className}`}
+    >
+      <AnimatePresence initial={false}>
+        <motion.div
+          key={index}
+          className="absolute inset-0 flex items-center justify-center"
+          initial={{ x: 80, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          exit={{ x: -80, opacity: 0 }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+        >
+          {renderItem(items[index])}
+        </motion.div>
+      </AnimatePresence>
+
+      {/* Controls */}
+      <button
+        onClick={() => paginate(-1)}
+        className="absolute left-3 top-1/2 -translate-y-1/2 z-10"
+      >
+        ◀
+      </button>
+
+      <button
+        onClick={() => paginate(1)}
+        className="absolute right-3 top-1/2 -translate-y-1/2 z-10"
+      >
+        ▶
+      </button>
+    </div>
+  );
+}
+```
+
+✔ Generic
+✔ Fully typed
+✔ Accepts anything (text, image, JSX)
+
+---
+
+## 2️⃣ Use it with **TEXT only**
+
+```tsx
+const textSlides = [
+  "Build faster with Framer Motion",
+  "Smooth animations",
+  "Reusable components",
+];
+
+<Carousel
+  items={textSlides}
+  className="h-[200px]"
+  renderItem={(text) => (
+    <p className="text-2xl font-bold text-center">{text}</p>
+  )}
+/>
+```
+
+---
+
+## 3️⃣ Use it with **IMAGE only** (Next.js ready)
+
+```tsx
+import Image from "next/image";
+
+const imageSlides = [
+  "/hero/team-1.jpg",
+  "/hero/team-2.jpg",
+  "/hero/team-3.jpg",
+];
+
+<Carousel
+  items={imageSlides}
+  className="h-[300px] md:h-[400px]"
+  renderItem={(src) => (
+    <div className="relative w-full h-full">
+      <Image
+        src={src}
+        alt="slide"
+        fill
+        className="object-cover rounded-xl"
+      />
+    </div>
+  )}
+/>
+```
+
+---
+
+## 4️⃣ Use it with **IMAGE + TEXT**
+
+```tsx
+const mixedSlides = [
+  {
+    image: "/hero/team-1.jpg",
+    title: "Michael Blessing",
+    role: "CEO & Head of Product",
+  },
+  {
+    image: "/hero/team-2.jpg",
+    title: "Sarah Johnson",
+    role: "CTO",
+  },
+];
+
+<Carousel
+  items={mixedSlides}
+  className="h-[350px] md:h-[450px]"
+  renderItem={(item) => (
+    <div className="relative w-full h-full rounded-xl overflow-hidden">
+      <Image
+        src={item.image}
+        alt={item.title}
+        fill
+        className="object-cover"
+      />
+
+      <div className="absolute inset-0 bg-black/40 flex flex-col justify-end p-6">
+        <h3 className="text-white text-2xl font-bold">
+          {item.title}
+        </h3>
+        <p className="text-white/80">{item.role}</p>
+      </div>
+    </div>
+  )}
+/>
+```
+
+---
+
+## 5️⃣ Responsiveness (already handled)
+
+* Uses `w-full`
+* Height controlled by Tailwind:
+
+```html
+h-[250px] md:h-[400px] lg:h-[500px]
+```
+
+* Content adapts automatically
+
+---
+
+## 6️⃣ Optional upgrades (easy)
+
+### Swipe / drag support
+
+```tsx
+drag="x"
+dragConstraints={{ left: 0, right: 0 }}
+```
+
+### Autoplay
+
+```tsx
+useEffect(() => {
+  const id = setInterval(() => paginate(1), 4000);
+  return () => clearInterval(id);
+}, []);
+```
+
+### Dots indicator
+
+```tsx
+{items.map((_, i) => (
+  <button
+    key={i}
+    onClick={() => setIndex(i)}
+    className={i === index ? "dot-active" : "dot"}
+  />
+))}
+```
+
+---
+
+## Final Result
+
+You now have:
+
+* 🔥 Fully reusable carousel
+* 🧩 Accepts any content
+* 📱 Responsive by default
+* 🎞 Smooth Framer Motion animation
+* 🧼 Clean TypeScript API
+
+If you want, I can give you:
+
+* **parallax slides**
+* **drag + inertia**
+* **vertical carousel**
+* **SSR-safe Next.js version**
+* **accessibility improvements**
+
+Just tell me 👍

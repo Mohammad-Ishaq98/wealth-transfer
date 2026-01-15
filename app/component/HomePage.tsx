@@ -6,6 +6,10 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import ControlButton from "./ControlButton";
 import { motion, Variants } from "framer-motion";
+import ParallaxImage from "./ParallaxImage";
+import Slider from "./Slider";
+
+// slider part
 
 const HomePage = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -77,6 +81,42 @@ const HomePage = () => {
     },
   };
 
+  // slider part
+  const textSlides = [
+    <>
+      <h2 className="text-black">Future Goals</h2>
+      <p className="text-tertiary text-lg lg:text-2xl font-semibold mt-[2.625rem]">
+        To Create a World in which every Child attains Equal
+        <br className="hidden lg:inline-block" />
+        Opportunities, the right to Survival, Protection
+        <br className="hidden lg:inline-block" />
+        Development & Participation.
+      </p>
+    </>,
+
+    <>
+      <h2 className="text-black">Future Goals</h2>
+      <p className="text-tertiary text-lg lg:text-2xl font-semibold mt-[2.625rem]">
+        Eradicate Extreme Poverty, Hunger and also ensure
+        <br className="hidden lg:inline-block" />
+        that by 2030 all boys & girls are able to complete a full
+        <br className="hidden lg:inline-block" />
+        course of Primary and Secondary Schooling.
+      </p>
+    </>,
+
+    <>
+      <h2 className="text-black">Future Goals</h2>
+      <p className="text-tertiary text-lg lg:text-2xl font-semibold mt-[2.625rem]">
+        Eradicate Extreme Poverty, Hunger and also ensure
+        <br className="hidden lg:inline-block" />
+        that by 2030 all boys & girls are able to complete a full
+        <br className="hidden lg:inline-block" />
+        course of Primary and Secondary Schooling.
+      </p>
+    </>,
+  ];
+
   return (
     <>
       {/* hero section start */}
@@ -85,18 +125,18 @@ const HomePage = () => {
           <div className="grid grid-cols-12 items-center">
             {/* hero left */}
             <motion.div
-              className="col-span-12 md:col-span-6"
+              className="col-span-12 md:col-span-6 max-lg:mb-[2rem]"
               variants={slideLeft}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
             >
               <div className="hero_left">
-                <p className="text-[1.875rem] font-bold text-white">We Have</p>
-                <h1 className="text-primary font-bold text-[3.4375rem] mt-[0.5625rem] mb-[0.8125rem]">
+                <p className="text-lg lg:text-[1.875rem] font-bold text-white">We Have</p>
+                <h1 className="text-primary font-bold text-3xl lg:text-[3.4375rem] mt-[0.5625rem] mb-[0.8125rem]">
                   Talented Childers
                 </h1>
-                <p className="pg-22 text-pretty text-transform: capitalize">
+                <p className="lg:pg-22 text-pretty max-lg:text-lg text-transform:capitalize">
                   <span>Africa</span> and other less privileged places across{" "}
                   <br className="hidden lg:inline-block" />
                   the world have a{" "}
@@ -142,6 +182,7 @@ const HomePage = () => {
                 </div>
               </div>
             </motion.div>
+
             <div className="col-span-12 md:col-span-6">
               <div className="hero_right">
                 <div className="group relative w-full overflow-hidden">
@@ -171,7 +212,7 @@ const HomePage = () => {
       </section>
 
       {/* step options start */}
-      <section className="pt-[8.125rem] pb-[7.1875rem]">
+      <section className="pt-[2rem] lg:pt-[8.125rem] pb-[2rem] lg:pb-[7.1875rem]">
         <div className="template">
           <div className="grid grid-cols-12 gap-y-[5.125rem]">
             {/* top start */}
@@ -188,7 +229,7 @@ const HomePage = () => {
                   className="object-contain mb-[1.4375rem]"
                   alt=""
                 />
-                <h2 className="text-black">How to Buy WTC : Step 1</h2>
+                <h2 className="text-black max-md:text-2xl">How to Buy WTC : Step 1</h2>
                 <p className="text-gray-900 lg:mt-[1.5rem] lg:mb-[1.25rem] leading-30 text-pretty">
                   Make sure you have a MetaMask wallet installed{" "}
                   <br className="hidden lg:inline-block" /> on your browser, or
@@ -243,7 +284,7 @@ const HomePage = () => {
                   className="object-contain mb-[1.4375rem]"
                   alt=""
                 />
-                <h2 className="text-black">Step 2</h2>
+                <h2 className="text-black max-md:text-2xl">Step 2</h2>
                 <p className="text-gray-900 lg:mt-[1.5rem] lg:mb-[1.25rem] leading-30 text-pretty">
                   Once you have your preferred wallet provider ready,
                   <br className="hidden lg:inline-block" />
@@ -280,7 +321,7 @@ const HomePage = () => {
                   className="object-contain mb-[1.4375rem]"
                   alt=""
                 />
-                <h2 className="text-black">Step 3</h2>
+                <h2 className="text-black max-md:text-2xl">Step 3</h2>
                 <p className="text-gray-900 lg:mt-[1.5rem] lg:mb-[1.25rem] leading-30 text-pretty">
                   Once you have sufficient ETH or BNB in your Wallet,
                   <br className="hidden lg:inline-block" />
@@ -307,7 +348,7 @@ const HomePage = () => {
             {/* center end */}
 
             {/* bottom start */}
-            <div className="col-span-12 flex justify-center mt-[1.75rem]">
+            <div className="col-span-12 flex justify-center lg:mt-[1.75rem]">
               <CustomButtons
                 title="Buy W.T.C"
                 btnType="submit"
@@ -329,22 +370,21 @@ const HomePage = () => {
       {/* step options end */}
 
       {/* robot part start */}
-      <section className="relative bg-[#D9D9D9] pt-[5.5rem] pb-[8.25rem] overflow-visible">
+      <section className="relative bg-[#D9D9D9] pt-[5rem] lg:pt-[5.5rem] pb-[2rem] lg:pb-[8.25rem] overflow-visible">
         <div className="bg-[#D9D9D9]">
           <div className="template">
-            <div className="grid grid-cols-12 relative">
-              <div className="col-span-6 relative">
-                <div className="img_wrapper absolute -top-[15rem] left-0 w-full max-w-[32rem] aspect-[1/1]">
+            <div className="grid grid-cols-12 max-lg:gap-y-20 relative max-md:min-h-[14.375rem]">
+              <div className="col-span-12 lg:col-span-6 relative">
+                <div className="img_wrapper absolute -top-[6rem] lg:-top-[15rem]  left-[50%] lg:left-0 max-lg:-translate-x-1/2  w-full max-w-[12rem] lg:max-w-[32rem] aspect-[1/1]">
                   <Image
                     src="/hero/robots.png"
                     fill
                     alt="floating robot"
                     className="object-contain"
-                    sizes="(min-width: 1024px) 32rem, 100vw"
                   />
                 </div>
               </div>
-              <div className="col-span-6">
+              <div className="col-span-12 lg:col-span-6">
                 <p className="text-black leading-[2rem] font-bold">
                   A World in which every child attains the{" "}
                   <br className="hidden lg:inline-block" /> right to survival,
@@ -367,13 +407,13 @@ const HomePage = () => {
       {/* robot part end */}
 
       {/* The team start */}
-      <section className="bg-[url('/hero/team-bg.png')] bg-no-repeat pt-[6.5rem]">
+      <section className="bg-[url('/hero/team-bg.png')] bg-no-repeat max-lg:bg-repeat-y pt-[6.5rem]">
         <div className="template">
           {/* team top */}
           <div className="col-span-12">
             <div className="team_top max-w-[54.3125rem] mx-auto text-center">
-              <h2 className="text-primary leading-normal">THE TEAM</h2>
-              <p className="pg-25 mt-[1rem] mb-[4.0625rem]">
+              <h2 className="text-primary leading-normal max-md:text-xl">THE TEAM</h2>
+              <p className="md:pg-25 mt-[1rem] mb-[4.0625rem] max-lg:text-lg text-pretty">
                 <span className="text-primary">We</span> encourage{" "}
                 <span className="text-primary">you to</span> BUY{" "}
                 <span className="text-primary">our coin</span> not only because
@@ -394,22 +434,15 @@ const HomePage = () => {
           </div>
 
           {/* bottom */}
-          <div className="grid grid-cols-12 [&>*:nth-child(even)]:mt-[5rem] gap-x-[3.875rem]">
+          <div className="grid grid-cols-12 max-lg:gap-y-10 lg:[&>*:nth-child(even)]:mt-[5rem] gap-x-[3.875rem] max-lg:justify-center">
             <motion.div
               variants={slideTop}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
-              className="col-span-3 text-center"
+              className="col-span-12 lg:col-span-3 text-center"
             >
-              <div className="relative h-[23.625rem] overflow-hidden rounded-xl">
-                <Image
-                  src="/hero/team-1.jpg"
-                  fill
-                  alt="team-1"
-                  className="object-contain"
-                />
-              </div>
+              <ParallaxImage src="/hero/team-1.jpg" alt="team-2" speed={150} />
 
               <h4 className="text-primary text-[1.875rem] leading-normal font-bold mb-[0.25rem]">
                 Michael Blessing
@@ -422,16 +455,9 @@ const HomePage = () => {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
-              className="col-span-3 text-center"
+              className="col-span-12 lg:col-span-3 text-center"
             >
-              <div className="relative h-[23.625rem] overflow-hidden rounded-xl">
-                <Image
-                  src="/hero/team-2.jpg"
-                  fill
-                  alt="team-1"
-                  className="object-contain"
-                />
-              </div>
+              <ParallaxImage src="/hero/team-2.jpg" alt="team-2" speed={150} />
 
               <h4 className="text-primary text-[1.875rem] leading-normal font-bold mb-[0.25rem]">
                 Michael Blessing
@@ -444,16 +470,9 @@ const HomePage = () => {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
-              className="col-span-3 text-center"
+              className="col-span-12 lg:col-span-3 text-center"
             >
-              <div className="relative h-[23.625rem] overflow-hidden rounded-xl">
-                <Image
-                  src="/hero/team-3.jpg"
-                  fill
-                  alt="team-1"
-                  className="object-contain"
-                />
-              </div>
+              <ParallaxImage src="/hero/team-3.jpg" alt="team-2" speed={150} />
 
               <h4 className="text-primary text-[1.875rem] leading-normal font-bold mb-[0.25rem]">
                 Michael Blessing
@@ -466,16 +485,9 @@ const HomePage = () => {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
-              className="col-span-3 text-center"
+              className="col-span-12 lg:col-span-3 text-center"
             >
-              <div className="relative h-[23.625rem] overflow-hidden rounded-xl">
-                <Image
-                  src="/hero/team-1.jpg"
-                  fill
-                  alt="team-1"
-                  className="object-contain"
-                />
-              </div>
+              <ParallaxImage src="/hero/team-1.jpg" alt="team-2" speed={150} />
 
               <h4 className="text-primary text-[1.875rem] leading-normal font-bold mb-[0.25rem]">
                 Michael Blessing
@@ -484,7 +496,7 @@ const HomePage = () => {
             </motion.div>
 
             {/* donate button */}
-            <div className="col-span-12 mt-[8.625rem] mb-[6.4375rem]">
+            <div className="col-span-12 mt-2 lg:mt-[8.625rem] mb-5 lg:mb-[6.4375rem]">
               <div className="donate_btn text-center mx-auto flex justify-center w-[16.5rem]">
                 <CustomButtons
                   title="Doante Now"
@@ -506,7 +518,7 @@ const HomePage = () => {
       {/* The team end */}
 
       {/* our vision start */}
-      <section>
+      <section className="max-lg:mt-10">
         {/* our vision start */}
         {/* our vision top */}
         <div className="template mb-[2.8125rem]">
@@ -554,9 +566,7 @@ const HomePage = () => {
                 </div>
                 <div className="col-span-6">
                   <div className="flex justify-end bg-[#dfdfdfba]">
-                    <div className="relative h-[13.5rem] w-full">
-                      
-                    </div>
+                    <div className="relative h-[13.5rem] w-full"></div>
                   </div>
                 </div>
                 <div className="col-span-6">
@@ -579,6 +589,120 @@ const HomePage = () => {
         {/* our vision end */}
       </section>
       {/* our vision end */}
+
+      {/* In the future start */}
+      <section className="pt-5 md:pt-[8.0625rem] pb-4 md:pb-[7.625rem]">
+        <div className="message_of_future">
+          <h2 className="text-tertiary font-semibold text-center max-md:text-xl">
+            In Future we are looking forward to hiring and use{" "}
+            <br className="hidden lg:inline-block" />
+            companies like Elon Musk's STARLINK, to build{" "}
+            <br className="hidden lg:inline-block" />
+            an inexpensive and accessible Internet{" "}
+            <br className="hidden lg:inline-block" />
+            throughout most parts of Africa...
+          </h2>
+        </div>
+
+        <div className="image relative h-[20rem] lg:h-[31.25rem] w-full mt-[1.75rem]">
+          <Image
+            src="/hero/future-grp.png"
+            fill
+            alt="future-grp"
+            className="object-contain"
+          />
+        </div>
+
+        <div className="flex justify-center mt-3 md:mt-[7.375rem]">
+          <CustomButtons
+            title="Donate Now"
+            btnType="submit"
+            containerStyles="
+            bg-tertiary
+            leading-none
+            text-white
+            text-xl
+            px-[1.4375rem] py-[0.8125rem]
+            rounded-2xl
+            hover: transition duration-500 ease-in-out border-3 border-transparent hover:border-[#E2A401]
+            hover:cursor-pointer
+            "
+          />
+        </div>
+      </section>
+      {/* In the future end */}
+
+      {/* future goals start */}
+      <section className="bg-tertiary overflow-x-hidden py-[0rem] lg:py-[4.0625rem]">
+        <div className="template">
+          <Slider
+            items={textSlides}
+            className="h-[28rem]"
+            renderItem={(slide) => (
+              <div className="text-center bg-white text-black pb-[5rem] lg:pb-[9.375rem] pt-[2.8rem] lg:pt-[5.5625rem] px-[5rem] lg:px-[9.3125rem] rounded-2xl">
+                {slide}
+              </div>
+            )}
+          />
+        </div>
+      </section>
+      {/* future goals end */}
+
+      {/* contact start */}
+      <section className="pt-[4.5rem] pb-[3.4375rem]">
+        <div className="template">
+          {/* top section */}
+          <div className="top_contact text-center text-black">
+            <h2>CONTACT US</h2>
+          </div>
+
+          {/* bottom section */}
+          <div className="grid grid-cols-12 gap-y-5 gap-x-3 mt-[3.125rem] ">
+            <div className="col-span-12 md:col-span-5 flex justify-center">
+              <div className="bottom_section">
+                <h3 className="text-black mb-[1.1875rem] max-lg:text-lg">Want more info?</h3>
+                <p className="text-tertiary font-semibold text-sm lg:text-[1.5625rem]">
+                 Lorem Ipsum is simply dummy text <br className="hidden lg:inline-block"/> of the printing and typesetting <br className="hidden lg:inline-block"/> industry. Lorem Ipsum has been the <br className="hidden lg:inline-block"/> industry's standard dummy text ever <br className="hidden lg:inline-block"/> since the 1500s, when an unknown <br className="hidden lg:inline-block"/> printer took a galley of type and <br className="hidden lg:inline-block"/> scrambled it to make
+                </p>
+              </div>
+            </div>
+
+
+            <div className="col-span-12 md:col-span-7 flex justify-start md:justify-center">
+              <div className="form_section ">      
+                <form action="" className="w-full lg:w-[26.6875rem]">
+                  <input type="text" placeholder="Enter Your Full Name" name="name" className="bg-[#D9D9D9] py-2 md:py-[1.875rem] w-full lg:w-[26.6875rem] rounded-lg pl-[2.125rem] text-black text-lg"/>
+
+                  <input type="text" placeholder="Enter Your Email" name="name" className="bg-[#D9D9D9] my-[1.125rem] py-2 md:py-[1.875rem] w-full lg:w-[26.6875rem] rounded-lg pl-[2.125rem] text-black text-lg"/>
+
+                  <textarea name="" id="" rows={6} placeholder="Write your message here" className="bg-[#D9D9D9] py-2 md:py-[1.875rem] w-full lg:w-[26.6875rem] rounded-lg pl-[2.125rem] text-black text-lg"></textarea>
+                    <div className="">
+                      <CustomButtons
+                      title="Submit"
+                      btnType="submit"
+                      containerStyles="
+                      mt-[1.125rem]
+                      bg-tertiary
+                      leading-none
+                      text-white
+                      text-xl
+                      w-full
+                      lg:w-[26.6875rem]
+                      block
+                      px-[1.4375rem] py-2 md:py-[0.8125rem]
+                      rounded-lg
+                      hover: transition duration-500 ease-in-out border-3 border-transparent hover:border-[#E2A401]
+                      hover:cursor-pointer
+                      "
+                      />
+                    </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      {/* contact end */}
     </>
   );
 };
