@@ -24,10 +24,10 @@ export default function Slider<T>({
       <AnimatePresence initial={false}>
         <motion.div
           key={index}
-          className="absolute flex items-center justify-center"
-          initial={{ x: "5%", opacity: 0 }}
+          className="absolute inset-0 flex items-center justify-center"
+          initial={{ x: 80, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
-          exit={{ x: "-5%", opacity: 0 }}
+          exit={{ x: -80, opacity: 0 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
         >
           {renderItem(items[index])}
@@ -38,7 +38,7 @@ export default function Slider<T>({
             className="
             absolute
             h-[2.25rem] w-[2.25rem]
-            left-[2%] md:left-[1%] lg:left-[14%] lg:top-1/2 xl:left-[14%] -translate-y-1/2
+            left-[6%] top-1/2 -translate-y-1/2
             z-50
             bg-tertiary
             rounded-full
@@ -53,7 +53,7 @@ export default function Slider<T>({
             className="
             absolute
             h-[2.25rem] w-[2.25rem]
-            right-[2%] md:right-[1%] lg:right-[14%] lg:top-1/2 xl:right-[14%] -translate-y-1/2
+            right-[6%] top-1/2 -translate-y-1/2
             z-50
             bg-tertiary
             rounded-full

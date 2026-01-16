@@ -21,7 +21,7 @@ const ParallaxImage = ({
 
   return (
     <div ref={ref} className="relative h-[23.625rem] overflow-hidden rounded-xl">
-      <motion.div style={{ y }} className="absolute inset-0">
+      <motion.div style={{ y }} className="absolute inset-0 will-change-transform">
         <Image
           src={src}
           fill

@@ -407,7 +407,7 @@ const HomePage = () => {
       {/* robot part end */}
 
       {/* The team start */}
-      <section className="bg-[url('/hero/team-bg.png')] bg-no-repeat max-lg:bg-repeat-y pt-[6.5rem]">
+      <section className="bg-[url('/hero/team-bg.png')] bg-no-repeat max-lg:bg-repeat-y pt-[6.5rem] overflow-x-hidden">
         <div className="template">
           {/* team top */}
           <div className="col-span-12">
@@ -633,11 +633,11 @@ const HomePage = () => {
       {/* In the future end */}
 
       {/* future goals start */}
-      <section className="bg-tertiary overflow-x-hidden py-[0rem] lg:py-[4.0625rem]">
+      <section className="bg-tertiary py-[3rem] lg:py-[4.0625rem]">
         <div className="template">
           <Slider
             items={textSlides}
-            className="h-[28rem]"
+            className="h-[18rem] lg:h-[28rem]"
             renderItem={(slide) => (
               <div className="text-center bg-white text-black pb-[5rem] lg:pb-[9.375rem] pt-[2.8rem] lg:pt-[5.5625rem] px-[5rem] lg:px-[9.3125rem] rounded-2xl">
                 {slide}
@@ -686,7 +686,6 @@ const HomePage = () => {
                       leading-none
                       text-white
                       text-xl
-                      w-full
                       lg:w-[26.6875rem]
                       block
                       px-[1.4375rem] py-2 md:py-[0.8125rem]
