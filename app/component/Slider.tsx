@@ -38,7 +38,8 @@ export default function Slider<T>({
             className="
             absolute
             h-[2.25rem] w-[2.25rem]
-            left-[6%] top-1/2 -translate-y-1/2
+            xl:left-[14%] lg:left-[14%] left-[1%] 
+             top-1/2 -translate-y-1/2
             z-50
             bg-tertiary
             rounded-full
@@ -53,7 +54,8 @@ export default function Slider<T>({
             className="
             absolute
             h-[2.25rem] w-[2.25rem]
-            right-[6%] top-1/2 -translate-y-1/2
+            xl:right-[14%] lg:right-[14%] right-[1%] 
+             top-1/2 -translate-y-1/2
             z-50
             bg-tertiary
             rounded-full
